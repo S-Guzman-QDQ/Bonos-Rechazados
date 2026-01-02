@@ -1,0 +1,206 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Navegar_Contratos" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_GuardarComo" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>3314,2317</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Navegar_Contratos_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Navegar_Contratos" sap:VirtualizedContainerService.HintSize="512,2212" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="450,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Navegando a contratos&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: Página inicial de Siebel Web Call Center" sap:VirtualizedContainerService.HintSize="450,1943" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,1703" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NGoToUrl DisplayName="Go To URL Home" sap:VirtualizedContainerService.HintSize="354,122" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" Url="[in_Config(&quot;CRM_Home&quot;).ToString]" Version="V3" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="[Cint(in_Config(&quot;Delay_3Seconds&quot;).ToString)]" DisplayName="Click 'Contratos'" sap:VirtualizedContainerService.HintSize="354,197" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="http://crm.qdqmedia.com/cra_esn/start.swe?SWECmd=GotoView&amp;SWEView=Home+Page+View+(WCC)&amp;SWERF=1&amp;SWEHo=crm.qdqmedia.com&amp;SWEBU=1" CvElementArea="621, 379, 103, 38" CvTextArea="637, 390, 70, 15" CvTextArgument="Contratos" CvType="Button" DesignTimeRectangle="624, 381, 100, 34" DesignTimeScaleFactor="1.5" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='A' aaname='Contratos' /&gt;" FuzzySelectorArgument="&lt;webctrl id='ui-id-158' tag='A' aaname='Contratos' type='' class='ui-tabs-anchor' check:text='Contratos' /&gt;" Guid="9f4fc628-e697-4e5b-b84c-a67e348d04da" InformativeScreenshot="8a5497bbf8a3a387bc9f4ea08497e0a7.png" ScopeSelectorArgument="&lt;html app='msedge.exe' url='http://crm.qdqmedia.com/cra_esn/*' /&gt;" SearchSteps="Selector" Version="V3" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="[Cint(in_Config(&quot;Delay_5Seconds&quot;).ToString)]" DisplayName="Click 'Líneas de'" sap:VirtualizedContainerService.HintSize="354,197" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="http://crm.qdqmedia.com/cra_esn/start.swe?SWECmd=GotoView&amp;SWEView=Agreement+List+View&amp;SWERF=1&amp;SWEHo=crm.qdqmedia.com&amp;SWEBU=1&amp;SWEApplet0=Agreement+List+Applet+No+Parent&amp;SWERowId0=1-HEC-5947" CvTextArea="171, 421, 205, 16" CvTextArgument="Lineas de contrato con Acuerdo" CvType="Text" DesignTimeRectangle="162, 415, 225, 32" DesignTimeScaleFactor="1.5" ElementType="Text" FullSelectorArgument="&lt;webctrl id='ui-id-171' tag='A' aaname='Líneas de contrato con Acuerdo' /&gt;" FuzzySelectorArgument="&lt;webctrl id='ui-id-171' tag='A' aaname='Líneas de contrato con Acuerdo' type='' class='ui-tabs-anchor' check:text='Líneas de contrato con Acuerdo' /&gt;" Guid="085e5a15-2aae-4409-8230-cd80ec741252" InformativeScreenshot="fad8ffc098695313a489cb996aa075fe.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Todos los contratos: 210003451717' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="[Cint(in_Config(&quot;Delay_3Seconds&quot;).ToString)]" DisplayName="Click 'Consulta'" sap:VirtualizedContainerService.HintSize="354,197" sap2010:WorkflowViewState.IdRef="NClick_8" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="http://crm.qdqmedia.com/cra_esn/start.swe?SWECmd=GotoView&amp;SWEView=Agreement+List+View&amp;SWERF=1&amp;SWEHo=crm.qdqmedia.com&amp;SWEBU=1" CvElementArea="375, 472, 83, 37" CvTextArea="384, 481, 64, 18" CvTextArgument="Consulta" CvType="Button" DesignTimeRectangle="378, 474, 79, 33" DesignTimeScaleFactor="1.5" ElementType="Button" FullSelectorArgument="&lt;webctrl parentid='a_1' tag='TABLE' /&gt;&lt;webctrl aria-label='Contratos:Consulta' tableRow='1' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='a_1' tag='TABLE' /&gt;&lt;webctrl aria-label='Contratos:Consulta' type='button' tag='BUTTON' class='appletButton' aaname='Contratos:Consulta' check:innerText='Consulta' /&gt;" Guid="5bb1d104-d06a-413a-a6a4-f5363f70fd92" InformativeScreenshot="7799a51f1eba9732328226b66dda955f.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Todos los contratos: 210003451717' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="[Cint(in_Config(&quot;Delay_1Seconds&quot;).ToString)]" DisplayName="Click 'Menú'" sap:VirtualizedContainerService.HintSize="354,197" sap2010:WorkflowViewState.IdRef="NClick_9" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="http://crm.qdqmedia.com/cra_esn/start.swe?SWECmd=GotoView&amp;SWEView=BIR+All+Account+BBDD+List+View&amp;SWERF=1&amp;SWEHo=crm.qdqmedia.com&amp;SWEBU=1&amp;SWEApplet0=BIR+SIS+Account+BBDD+List+Applet&amp;SWERowId0=1-GI1-7049" CvTextArea="54, 473, 29, 12" CvTextArgument="Menu" CvType="Text" DesignTimeRectangle="50, 468, 48, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl parentid='a_3' tag='TABLE' /&gt;&lt;webctrl id='s_at_m_3' tableRow='1' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='a_3' tag='TABLE' /&gt;&lt;webctrl id='s_at_m_3' type='button' tag='BUTTON' class='' aaname='Clientes Menú' check:innerText='Menú' /&gt;" Guid="754acaa0-1bf0-4e98-b5ea-e671d466e3b9" InformativeScreenshot="4244d83fa9cca43cf29aecc11cf863dd.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Todos los clientes: 2447236' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+              </uix:NClick.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Exportar...'" sap:VirtualizedContainerService.HintSize="354,197" sap2010:WorkflowViewState.IdRef="NClick_10" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="http://crm.qdqmedia.com/cra_esn/start.swe?SWECmd=GotoView&amp;SWEView=BIR+All+Account+BBDD+List+View&amp;SWERF=1&amp;SWEHo=crm.qdqmedia.com&amp;SWEBU=1&amp;SWEApplet0=BIR+SIS+Account+BBDD+List+Applet&amp;SWERowId0=1-GI1-7049" CvTextArea="51, 836, 44, 11" CvTextArgument="Exportar...." CvType="Text" DesignTimeRectangle="42, 832, 199, 21" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl parentid='a_3' tag='TABLE' /&gt;&lt;webctrl id='ui-id-283' tableRow='1' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='a_3' tag='TABLE' /&gt;&lt;webctrl id='ui-id-283' type='' tag='A' class='ui-corner-all' aaname='Exportar...' check:innerText='Exportar...' /&gt;" Guid="d06a82fb-0457-47f1-b95a-3eb4aaa601bf" InformativeScreenshot="0322cb79e2e830794b68c7055bc521fa.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Todos los clientes: 2447236' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+              </uix:NClick.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Siguiente'" sap:VirtualizedContainerService.HintSize="354,197" sap2010:WorkflowViewState.IdRef="NClick_11" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="http://crm.qdqmedia.com/cra_esn/start.swe?SWECmd=GotoView&amp;SWEView=QdQ+Agreement+Item+Acuerdos+View&amp;SWERF=1&amp;SWEHo=crm.qdqmedia.com&amp;SWEBU=1" CvElementArea="1096, 672, 78, 34" CvTextArea="1104, 682, 63, 18" CvTextArgument="Siguiente" CvType="Button" DesignTimeRectangle="1099, 674, 74, 31" DesignTimeScaleFactor="1.3499999046325684" ElementType="Text" FullSelectorArgument="&lt;webctrl tableRow='11' tag='TABLE' /&gt;&lt;webctrl id='s_2_1_118_0' tableRow='1' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='s_2_1_118_0' type='' tag='A' class='' aaname='Siguiente' check:innerText='Siguiente' /&gt;" Guid="17670e45-95c9-4e7a-9c3e-d7a0f16e6985" InformativeScreenshot="bc4c676217ff5996b059cb690bc32be5.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Exportar Sin registros' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+              </uix:NClick.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NClick>
+            <uix:NCheckState DisplayName="Check App State '¿Qué quiere'" EnableIfExists="False" Exists="[out_GuardarComo]" sap:VirtualizedContainerService.HintSize="354,312" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="6df4473f-01a4-40dd-b528-fc1db4d6ef48" Timeout="60" Version="V3">
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="19, 78, 504, 74" DesignTimeScaleFactor="1.5" FullSelectorArgument="&lt;ctrl name='Descargas' role='document' /&gt;&lt;ctrl name='¿*quiere hacer con*' role='outline item' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Descargas' role='document' /&gt;&lt;ctrl name='¿*quiere hacer con*' role='outline item' automationid='' check:text='¿Qué quiere hacer con output (1).csv? Abrir Guardar como Guardar' /&gt;" Guid="c8a483d4-a1a3-43d5-b594-8cf040d4f919" InformativeScreenshot="f3c1d583cea9756ef31b74fd944c69ad.png" ScopeSelectorArgument="&lt;wnd app='msedge.exe' cls='Chrome_WidgetWin_2' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V3" Visibility="Interactive" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-11, -11, 1942, 1030" BrowserType="Edge" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAFnSURBVDhPpZJNTsMwEIVnUVgBG4qaOIHaThfcBLX8r0BwEgRcip9FxR5UTgBi0QUCtbbTCC5g3ritqKIIUYj0yfabmacZO+S9/xeV4jxUivNAn6JJuVBkRbZtEn0L3kAOXAnWOHZjk1Y7jyUVqxHRBwycUJcI+AlP4B48lGDtGXiTZt7F8nxUj4lcqneDmChjhdwzQtdwpipsompWqH3suSM/SHSHbJrd8QGORy5SBAPCh+HG9zPd8woDdCsxrjzhGrOeddl5AKyLWkvgRwN0ScMxK6jhO3mfGjgj5PIQ7gYXysn9fj/AexZ4RR7GCLDBKBignTBCLuSxi5vBYKZwavRtgDhyTrnGxrrLz7cTDhgDwQOwwGNUkuhFxA+x5iZVvog2O1SspWRjecEmE16Q3AOPJXohNslD52eusUFU1BNyEf8Luo3ANXgFFpgSrCGmrvByW+E1GikGm/kt/0KlOA+V4u/x9AUmQSGIH/yjogAAAABJRU5ErkJggg==" InformativeScreenshot="5e06472de6e9d0e8c12b1ef02a6f5c1a.jpg" Selector="&lt;html app='msedge.exe' title='Página inicial de Siebel Web Call Center' /&gt;" Title="Página inicial de Siebel Web Call Center" Url="http://crm.qdqmedia.com/cra_esn/*" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
